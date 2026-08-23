@@ -1,0 +1,13 @@
+{
+  "name": "employee-management",
+  "private": true,
+  "description": "Run scripts from project root — frontend is admin/, backend is server/",
+  "scripts": {
+    "dev": "npm run dev --prefix admin",
+    "dev:fresh": "npm run dev:fresh --prefix admin",
+    "dev:local": "npm run dev:local --prefix admin",
+    "dev:server": "npm run dev --prefix server",
+    "dev:server:safe": "npm run dev:safe --prefix server",
+    "start:server": "npm start --prefix server"
+  }
+}

@@ -1,0 +1,33 @@
+/**
+ * Disable motion everywhere except login / reset and sidebars.
+ * Login + ResetPassword add `login-route` on <html> while mounted.
+ * Sidebars keep hover, chevron, and slide transitions.
+ */
+
+html:not(.login-route) *,
+html:not(.login-route) *::before,
+html:not(.login-route) *::after {
+  animation: none !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition: none !important;
+}
+
+html:not(.login-route) {
+  scroll-behavior: auto !important;
+}
+
+/* Restore sidebar hover / expand / chevron motion */
+html:not(.login-route) .sidebar,
+html:not(.login-route) .sidebar *,
+html:not(.login-route) .sidebar *::before,
+html:not(.login-route) .sidebar *::after,
+html:not(.login-route) .ess-sidebar,
+html:not(.login-route) .ess-sidebar *,
+html:not(.login-route) .ess-sidebar *::before,
+html:not(.login-route) .ess-sidebar *::after {
+  animation: revert !important;
+  animation-duration: revert !important;
+  animation-delay: revert !important;
+  transition: revert !important;
+}

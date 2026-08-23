@@ -1,0 +1,151 @@
+/* ========== Layout ========== */
+.dashboard-container {
+  min-height: 100vh;
+  background: #f1f5f9;
+  display: flex;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.dashboard-main {
+  flex: 1;
+  margin-left: 280px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ========== Header ========== */
+.dashboard-header {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 20px 28px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  overflow: visible;
+  transition: box-shadow 0.35s ease;
+}
+.dashboard-header:hover { box-shadow: 0 8px 32px rgba(99, 102, 241, 0.12); }
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  background: var(--dash-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* Match employee portal header actions (role badge + bell + logout) */
+.dashboard-header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: visible;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.dashboard-header-role {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #4a5568;
+  background: #edf2f7;
+  padding: 4px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+/* Prevent dashboard header rules from overriding NotificationBell internals */
+.dashboard-header-user .nb-wrapper {
+  position: relative;
+  z-index: 201;
+}
+
+.dashboard-header-user .nb-bell-btn {
+  background: none;
+  border: none;
+}
+
+.dashboard-header-user .nb-panel {
+  z-index: 10000;
+}
+
+.logout-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25);
+}
+.logout-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35); }
+
+/* ========== Content area ========== */
+.dashboard-content { flex: 1; padding: 24px; overflow-y: auto; }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.96);
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.dashboard-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(99, 102, 241, 0.12); }
+.dashboard-card h3 { color: #1e293b; margin-bottom: 10px; font-size: 1.2rem; font-weight: 700; }
+.dashboard-card p  { color: #64748b; line-height: 1.55; font-size: 0.95rem; }
+
+@media (max-width: 1100px) {
+  .dashboard-header { padding: 16px 20px; }
+  .dashboard-header h1 { font-size: 1.3rem; }
+  .dashboard-header-user { gap: 8px; }
+}
+@media (max-width: 1024px) {
+  .dashboard-main { margin-left: 0; }
+  .dashboard-header { padding: 14px 16px; }
+  .dashboard-header h1 { font-size: 1.2rem; }
+  .dashboard-content { padding: 16px; }
+  .dashboard-container { flex-direction: column; }
+  .dashboard-header-user { gap: 6px; }
+  .logout-btn { padding: 8px 14px; font-size: 0.82rem; }
+}
+@media (max-width: 768px) {
+  .dashboard-container { flex-direction: column; }
+  .dashboard-header { flex-direction: column; gap: 10px; text-align: center; padding: 12px; }
+  .dashboard-header h1 { font-size: 1.1rem; }
+  .dashboard-header-user { flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .dashboard-content { padding: 12px; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .logout-btn { padding: 6px 12px; font-size: 0.8rem; }
+}
+
+/* theme-teal removed — all roles use the same clean white theme */

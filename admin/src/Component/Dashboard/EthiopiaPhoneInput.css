@@ -1,0 +1,119 @@
+.eth-phone {
+  display: flex;
+  flex-direction: column;
+}
+
+.eth-phone label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.85rem;
+}
+
+.eth-phone label svg {
+  color: #475569;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.eth-phone-row {
+  display: flex;
+  align-items: stretch;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.eth-phone-row:focus-within {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.eth-phone-row.has-error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+}
+
+.eth-phone-prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  background: #f1f5f9;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-right: 2px solid #e2e8f0;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.eth-phone-input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 0;
+  font-size: 1rem;
+  background: transparent;
+  color: #1f2937;
+  font-weight: 500;
+  font-family: inherit;
+  box-shadow: none;
+}
+
+.eth-phone-input:focus {
+  outline: none;
+}
+
+.eth-phone-input::placeholder {
+  color: #94a3b8;
+}
+
+.eth-phone-hint {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.eth-phone-error {
+  color: #dc2626;
+  font-size: 0.88rem;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+/* Pending accounts variant */
+.eth-phone--pav label {
+  font-size: 0.8rem;
+}
+
+.eth-phone--pav .eth-phone-row {
+  border-radius: 10px;
+  border-width: 1.5px;
+}
+
+.eth-phone--pav .eth-phone-row:focus-within {
+  border-color: #0891b2;
+  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+
+.eth-phone--pav .eth-phone-prefix {
+  padding: 0 12px;
+  font-size: 0.9rem;
+}
+
+.eth-phone--pav .eth-phone-input {
+  padding: 12px 14px;
+  font-size: 0.9rem;
+}
+
+.eth-phone--pav .pav-input-wrap .eth-phone-row {
+  width: 100%;
+}

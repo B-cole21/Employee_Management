@@ -1,0 +1,59 @@
+.eth-date-input {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.eth-date-input-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 100px;
+  gap: 8px;
+}
+
+.eth-date-select {
+  padding: 10px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.eth-date-select:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.eth-date-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.eth-date-hint {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Year + month only (attendance month picker) */
+.eth-month-picker .eth-date-input-row {
+  grid-template-columns: 1fr 108px;
+}
+
+.eth-month-picker .eth-date-hint {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
+  text-align: left;
+}
+
+@media (max-width: 520px) {
+  .eth-date-input-row {
+    grid-template-columns: 1fr;
+  }
+}

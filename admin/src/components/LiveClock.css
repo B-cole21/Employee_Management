@@ -1,0 +1,87 @@
+.live-eth-clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-eth-clock__icon {
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.live-eth-clock__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.live-eth-clock__time {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-eth-clock__time small.live-eth-clock__tz {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.live-eth-clock__date {
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* Gradient pill (attendance header) */
+.live-eth-clock--pill {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
+}
+
+.live-eth-clock--pill .live-eth-clock__time,
+.live-eth-clock--pill .live-eth-clock__date,
+.live-eth-clock--pill .live-eth-clock__tz {
+  color: #fff;
+}
+
+/* Compact in main dashboard header */
+.live-eth-clock--header {
+  padding: 8px 14px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 12px;
+}
+
+.live-eth-clock--header .live-eth-clock__icon {
+  color: #6366f1;
+}
+
+.live-eth-clock--header .live-eth-clock__time {
+  color: #0f172a;
+  font-size: 1rem;
+}
+
+.live-eth-clock--header .live-eth-clock__date {
+  color: #475569;
+}
+
+.live-eth-clock--header .live-eth-clock__tz {
+  color: #6366f1;
+}
+
+/* Employee portal header */
+.live-eth-clock--ess {
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.live-eth-clock--ess .live-eth-clock__icon {
+  color: #6366f1;
+}

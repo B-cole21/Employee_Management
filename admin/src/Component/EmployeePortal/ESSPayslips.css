@@ -1,0 +1,601 @@
+/* ============================================================
+   ESSPayslips — payslip list + detail panel
+   ============================================================ */
+
+/* ── Loading / Error states ── */
+.esp-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  gap: 16px;
+  color: #718096;
+  font-size: 0.95rem;
+}
+
+.esp-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: esp-spin 0.8s linear infinite;
+}
+
+@keyframes esp-spin {
+  to { transform: rotate(360deg); }
+}
+
+.esp-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  margin: 24px;
+  background: #fff5f5;
+  border: 1px solid #fed7d7;
+  border-radius: 10px;
+  color: #c53030;
+  font-size: 0.95rem;
+}
+
+.esp-error-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* ── Main two-column layout ── */
+.esp-container {
+  display: flex;
+  gap: 0;
+  min-height: calc(100vh - 68px);
+  background: #f4f6f9;
+}
+
+/* ── Left panel: month list ── */
+.esp-month-list {
+  width: 240px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+}
+
+.esp-panel-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a0aec0;
+  padding: 0 20px 12px;
+  margin: 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.esp-empty-list {
+  padding: 24px 20px;
+  color: #a0aec0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.esp-month-items {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.esp-month-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  gap: 2px;
+}
+
+.esp-month-btn:hover {
+  background: #f7fafc;
+  border-left-color: #667eea;
+}
+
+.esp-month-btn.active {
+  background: linear-gradient(90deg, #ebf4ff, #f7fafc);
+  border-left-color: #667eea;
+}
+
+.esp-draft-badge,
+.esp-complete-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.esp-draft-badge {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.esp-complete-badge {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.esp-month-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.esp-month-btn.active .esp-month-label {
+  color: #4c51bf;
+}
+
+.esp-month-net {
+  font-size: 0.8rem;
+  color: #718096;
+}
+
+.esp-month-btn.active .esp-month-net {
+  color: #667eea;
+}
+
+/* ── Right panel: detail ── */
+.esp-detail-panel {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+.esp-no-selection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 300px;
+  gap: 12px;
+  color: #a0aec0;
+}
+
+.esp-no-selection-icon {
+  font-size: 3rem;
+}
+
+.esp-no-selection p {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* ── Payslip card ── */
+.esp-payslip {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  max-width: 680px;
+  overflow: hidden;
+}
+
+/* Payslip header row */
+.esp-payslip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+}
+
+.esp-payslip-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+  color: #ffffff;
+}
+
+.esp-payslip-period {
+  font-size: 0.9rem;
+  margin: 0;
+  opacity: 0.85;
+}
+
+.esp-payslip-meta {
+  font-size: 0.8rem;
+  margin: 4px 0 0;
+  opacity: 0.75;
+}
+
+.esp-payslip-footer-note {
+  margin: 0;
+  padding: 14px 28px 20px;
+  font-size: 0.82rem;
+  color: #64748b;
+  border-top: 1px solid #edf2f7;
+}
+
+/* Print button */
+.esp-print-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease;
+  white-space: nowrap;
+}
+
+.esp-print-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* ── Sections ── */
+.esp-section {
+  padding: 20px 28px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.esp-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #a0aec0;
+  margin: 0 0 14px;
+}
+
+/* ── Row layout ── */
+.esp-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.esp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.92rem;
+  color: #4a5568;
+  padding: 4px 0;
+}
+
+.esp-row span {
+  color: #718096;
+}
+
+.esp-row strong {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.esp-row-subtotal {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.esp-row-subtotal span {
+  color: #2d3748;
+  font-weight: 700;
+}
+
+.esp-row-subtotal strong {
+  color: #2d3748;
+  font-weight: 700;
+}
+
+/* Deduction values in red */
+.esp-deduction {
+  color: #e53e3e !important;
+}
+
+/* ── Net salary highlight ── */
+.esp-net-salary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 28px;
+  background: linear-gradient(135deg, #f0fff4 0%, #e6fffa 100%);
+  border-top: 2px solid #68d391;
+}
+
+.esp-net-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #276749;
+}
+
+.esp-net-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #276749;
+}
+
+/* ── Focus styles ── */
+.esp-month-btn:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+.esp-print-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 768px) {
+  .esp-container {
+    flex-direction: column;
+  }
+
+  .esp-month-list {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 16px 0;
+    max-height: 220px;
+  }
+
+  .esp-month-items {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  .esp-month-btn {
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 8px;
+    white-space: nowrap;
+    padding: 10px 14px;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .esp-month-btn:hover,
+  .esp-month-btn.active {
+    border-left-color: transparent;
+    border-bottom-color: #667eea;
+    background: #ebf4ff;
+  }
+
+  .esp-detail-panel {
+    padding: 16px;
+  }
+
+  .esp-payslip-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .esp-print-btn {
+    align-self: flex-start;
+  }
+
+  .esp-section {
+    padding: 16px 20px;
+  }
+
+  .esp-net-salary {
+    padding: 18px 20px;
+  }
+}
+
+/* ── Payslip appeal / report ── */
+.esp-appeal-badge {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.esp-appeal-badge--open,
+.esp-appeal-badge--in_progress {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.esp-appeal-badge--resolved {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.esp-appeal-badge--dismissed {
+  background: #e2e8f0;
+  color: #4a5568;
+}
+
+.esp-appeal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px 18px;
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
+  border-radius: 10px;
+  color: #c53030;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.esp-appeal-btn:hover {
+  background: #fed7d7;
+}
+
+.esp-appeal-form {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.esp-appeal-form h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #2d3748;
+}
+
+.esp-appeal-form textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.esp-appeal-form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.esp-appeal-cancel {
+  padding: 8px 16px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.esp-appeal-submit {
+  padding: 8px 16px;
+  background: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.esp-appeal-submit:disabled {
+  opacity: 0.6;
+}
+
+.esp-appeal-msg {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #ebf8ff;
+  border-radius: 8px;
+  color: #2b6cb0;
+  font-size: 0.9rem;
+}
+
+.esp-appeal-status {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #2d3748;
+}
+
+.esp-appeal-status--open,
+.esp-appeal-status--in_progress {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+}
+
+.esp-appeal-status--resolved {
+  background: #f0fff4;
+  border: 1px solid #9ae6b4;
+}
+
+.esp-appeal-response {
+  margin: 8px 0 0;
+  color: #4a5568;
+}
+
+/* ============================================================
+   Print styles — hide sidebar/month list, show only payslip
+   ============================================================ */
+@media print {
+  /* Hide the ESS portal sidebar and header (defined in EmployeePortal.css) */
+  .ess-sidebar,
+  .ess-portal-header,
+  .esp-month-list {
+    display: none !important;
+  }
+
+  /* Remove layout chrome */
+  .ess-portal-body {
+    margin-left: 0 !important;
+  }
+
+  .ess-portal-main {
+    padding: 0 !important;
+  }
+
+  .esp-container {
+    display: block;
+    background: #ffffff;
+  }
+
+  .esp-detail-panel {
+    padding: 0;
+  }
+
+  /* Expand payslip to full width */
+  .esp-payslip {
+    max-width: 100%;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  /* Keep gradient header readable in print */
+  .esp-payslip-header {
+    background: #4c51bf !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide the print button itself when printing */
+  .esp-print-btn {
+    display: none !important;
+  }
+
+  /* Net salary highlight */
+  .esp-net-salary {
+    background: #f0fff4 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,85 @@
+.mss-root {
+  max-width: 1200px;
+}
+
+.mss-intro {
+  margin-bottom: 20px;
+}
+
+.mss-title {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.mss-subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.mss-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 4px;
+}
+
+.mss-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #475569;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.mss-tab:hover {
+  border-color: #c7d2fe;
+  color: #4f46e5;
+  background: #f8fafc;
+}
+
+.mss-tab.active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+}
+
+.mss-panel {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 24px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+}
+
+.mss-credentials-wrap {
+  max-width: 560px;
+}
+
+.mss-loading {
+  color: #64748b;
+  font-size: 0.95rem;
+  padding: 24px 0;
+}
+
+@media (max-width: 640px) {
+  .mss-tab span {
+    display: none;
+  }
+  .mss-tab {
+    padding: 10px 12px;
+  }
+}

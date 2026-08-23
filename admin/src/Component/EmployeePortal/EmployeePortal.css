@@ -1,0 +1,246 @@
+/* ============================================================
+   EmployeePortal — root layout
+   ============================================================ */
+
+.ess-portal-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f6f9;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ── Body (everything to the right of the sidebar) ── */
+.ess-portal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* sidebar width is 260px — defined in ESSSidebar.css */
+  margin-left: 260px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Top header bar ── */
+.ess-portal-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  height: 68px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.ess-header-greeting {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ess-header-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ess-header-welcome {
+  font-size: 0.85rem;
+  color: #718096;
+  margin: 0;
+}
+
+.ess-header-welcome strong {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+/* ── Right side of header: role badge + avatar ── */
+.ess-header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: visible;
+}
+
+.ess-header-user .nb-wrapper {
+  position: relative;
+  z-index: 201;
+}
+
+.ess-header-user .nb-panel {
+  z-index: 10000;
+}
+
+.ess-header-role {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #4a5568;
+  background: #edf2f7;
+  padding: 4px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.ess-header-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* ── Header logout (top right) ── */
+.ess-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ess-logout-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.38);
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+}
+
+.ess-logout-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(239, 68, 68, 0.3);
+}
+
+.ess-logout-btn:focus-visible {
+  outline: 2px solid #ef4444;
+  outline-offset: 2px;
+}
+
+.ess-logout-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+}
+
+/* ── Main content area ── */
+.ess-portal-main {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+}
+
+/* ============================================================
+   Responsive — collapse sidebar on narrow viewports
+   ============================================================ */
+
+/* Between 769px–1024px the sidebar is fixed at 220px (see ESSSidebar.css) */
+@media (max-width: 1024px) {
+  .ess-portal-body {
+    margin-left: 220px;
+  }
+}
+/* At 768px and below the sidebar stacks above the content (position: relative) */
+@media (max-width: 768px) {
+  .ess-portal-body {
+    margin-left: 0;
+  }
+
+  .ess-portal-header {
+    padding: 0 16px;
+    height: 60px;
+  }
+
+  .ess-portal-main {
+    padding: 16px;
+  }
+
+  .ess-header-role {
+    display: none;
+  }
+
+  .ess-logout-btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ess-portal-main {
+    padding: 12px;
+  }
+}
+
+/* ── Skip-to-content link (accessibility) ── */
+.ess-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 9999;
+  padding: 8px 16px;
+  background: #667eea;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 0 0 8px 8px;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+
+.ess-skip-link:focus {
+  top: 0;
+}
+
+/* ── Focus-visible styles for keyboard navigation ── */
+.ess-portal-container :focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   Print — hide sidebar and header, show only content
+   ============================================================ */
+@media print {
+  .ess-portal-container {
+    display: block;
+  }
+
+  .ess-portal-body {
+    margin-left: 0;
+  }
+
+  .ess-portal-header {
+    display: none;
+  }
+
+  .ess-portal-main {
+    padding: 0;
+  }
+}

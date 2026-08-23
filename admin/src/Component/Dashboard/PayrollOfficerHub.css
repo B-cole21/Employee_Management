@@ -1,0 +1,10 @@
+.poh-embedded-content .papl-header,
+.poh-embedded-content .prs-header {
+  display: none;
+}
+
+.poh-embedded-content .papl-container,
+.poh-embedded-content .prs-container,
+.poh-embedded-content .bonuses-container {
+  margin-top: 0;
+}

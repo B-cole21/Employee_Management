@@ -1,0 +1,21 @@
+/* Embedded approval panels inside the tabbed hub — hide duplicate page headers */
+.hap-embedded-content .lr-header,
+.hap-embedded-content .bkr-header,
+.hap-embedded-content .bonuses-header,
+.hap-embedded-content .pav-header,
+.hap-embedded-content .prav-header,
+.hap-embedded-content .papl-header {
+  display: none;
+}
+
+.hap-embedded-content .bkr-page {
+  max-width: none;
+}
+
+.hap-embedded-content .lr-container,
+.hap-embedded-content .bonuses-container,
+.hap-embedded-content .pav-container,
+.hap-embedded-content .prav-container,
+.hap-embedded-content .papl-container {
+  gap: 16px;
+}

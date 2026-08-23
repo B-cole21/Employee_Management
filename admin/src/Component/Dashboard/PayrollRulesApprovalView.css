@@ -1,0 +1,246 @@
+.prav-container {
+  max-width: 960px;
+  margin: 24px;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.prav-header {
+  padding: 32px 36px 24px;
+  background: var(--dash-gradient);
+  color: #fff;
+}
+
+.prav-header h2 {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.prav-subtitle {
+  margin: 0;
+  opacity: 0.92;
+  max-width: 560px;
+  line-height: 1.5;
+}
+
+.prav-toast {
+  margin: 20px 32px 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.prav-toast--success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.prav-toast--error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.prav-loading,
+.prav-empty {
+  padding: 48px 32px;
+  text-align: center;
+  color: #64748b;
+}
+
+.prav-empty svg {
+  font-size: 2.5rem;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.prav-active-note {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.prav-meta {
+  padding: 16px 32px;
+  background: #fffbeb;
+  border-bottom: 1px solid #fde68a;
+  color: #92400e;
+  font-weight: 600;
+}
+
+.prav-compare-wrap {
+  padding: 24px 32px 0;
+  overflow-x: auto;
+}
+
+.prav-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.prav-compare-table th,
+.prav-compare-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.prav-compare-table th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #334155;
+}
+
+.prav-compare-table tr.prav-changed td:last-child {
+  background: #fef3c7;
+  font-weight: 700;
+  color: #92400e;
+}
+
+.prav-brackets {
+  padding: 24px 32px;
+}
+
+.prav-brackets h3 {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+}
+
+.prav-brackets-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.prav-brackets-grid h4 {
+  margin: 0 0 8px;
+  color: #475569;
+}
+
+.prav-bracket-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.prav-bracket-table th,
+.prav-bracket-table td {
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.prav-bracket-table th {
+  background: #f8fafc;
+}
+
+.prav-actions {
+  padding: 8px 32px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.prav-reject-form {
+  margin: 0 32px 32px;
+  padding: 20px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+}
+
+.prav-reject-form label {
+  display: block;
+  font-weight: 700;
+  color: #991b1b;
+  margin-bottom: 8px;
+}
+
+.prav-reject-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  min-height: 96px;
+}
+
+.prav-reject-form textarea:focus {
+  outline: 2px solid #f87171;
+  outline-offset: 1px;
+}
+
+.prav-reject-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.prav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prav-btn--approve {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #fff;
+}
+
+.prav-btn--approve:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.prav-btn--reject {
+  background: #fff;
+  color: #b91c1c;
+  border: 2px solid #f87171;
+}
+
+.prav-btn--reject:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.prav-btn--reject-submit {
+  background: linear-gradient(135deg, #b91c1c, #dc2626);
+  color: #fff;
+}
+
+.prav-btn--reject-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.prav-btn--cancel {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+@media (max-width: 720px) {
+  .prav-brackets-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS bank_account_change_requests (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    employee_id INT NOT NULL,
+    current_bank_name VARCHAR(100) NULL,
+    current_account_number VARCHAR(50) NULL,
+    current_account_holder_name VARCHAR(100) NULL,
+    requested_bank_name VARCHAR(100) NOT NULL,
+    requested_account_number VARCHAR(50) NOT NULL,
+    requested_account_holder_name VARCHAR(100) NOT NULL,
+    note TEXT NULL,
+    status ENUM('PENDING','APPROVED','REJECTED') NOT NULL DEFAULT 'PENDING',
+    reviewed_by INT NULL,
+    reviewed_at DATETIME NULL,
+    rejection_reason TEXT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_bacr_employee FOREIGN KEY (employee_id) REFERENCES employees(emp_id) ON DELETE CASCADE,
+    CONSTRAINT fk_bacr_reviewer FOREIGN KEY (reviewed_by) REFERENCES employees(emp_id) ON DELETE SET NULL,
+    INDEX idx_bacr_status_created (status, created_at),
+    INDEX idx_bacr_employee_status (employee_id, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

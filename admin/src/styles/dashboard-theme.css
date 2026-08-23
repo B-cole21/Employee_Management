@@ -1,0 +1,44 @@
+/**
+ * Shared dashboard theme — Admin, HR Manager, and Payroll Officer.
+ * Import after App.css so tokens are available on all staff routes.
+ */
+:root:not(.login-route) {
+  --accent-secondary: #8b5cf6;
+  --dash-gradient: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+  --dash-gradient-sidebar: linear-gradient(180deg, #1e1b4b 0%, #312e81 50%, #3730a3 100%);
+  --dash-border: rgba(99, 102, 241, 0.12);
+  --dash-border-strong: rgba(99, 102, 241, 0.25);
+  --dash-shadow-header: 0 12px 40px rgba(99, 102, 241, 0.3);
+  --dash-surface-tint: rgba(99, 102, 241, 0.08);
+  --dash-hover-bg: rgba(99, 102, 241, 0.15);
+  --dash-primary-btn-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  --dash-primary-btn-shadow-hover: 0 6px 20px rgba(99, 102, 241, 0.45);
+}
+
+/* Unified top banners for every sidebar view */
+.list-header,
+.attendance-header,
+.payroll-header,
+.bonuses-header,
+.prs-header,
+.prav-header,
+.pav-header,
+.overview-header,
+.form-header,
+.details-header {
+  background: var(--dash-gradient);
+}
+
+.bonuses-header {
+  background-size: auto;
+  animation: none;
+}
+
+.payroll-header {
+  background-size: auto;
+  animation: none;
+}
+
+.payroll-header::before {
+  display: none;
+}

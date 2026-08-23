@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Environment (never commit secrets)
+server/.env
+.env
+.env.local
+
+# Build output
+admin/dist/
+admin/dist-ssr/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.suo
+
+# Backups
+*.bak
+*~
+server/backups/*
+!server/backups/.gitkeep
+
+# Runtime uploads (user data)
+server/uploads/chat_attachments/*
+server/uploads/faces/*
+server/uploads/leave_docs/*
+!server/uploads/**/.gitkeep
+
+# Vite cache
+admin/node_modules/.vite-temp/

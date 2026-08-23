@@ -1,0 +1,387 @@
+/* HR — Bank account change requests */
+.bkr-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 960px;
+}
+
+.bkr-header {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #0d9488;
+  border-radius: 16px;
+  padding: 22px 26px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+
+.bkr-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.bkr-header-title svg {
+  color: #0d9488;
+  flex-shrink: 0;
+}
+
+.bkr-header-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #64748b;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.bkr-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bkr-filter-btn {
+  padding: 8px 16px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 999px;
+  background: #fff;
+  color: #475569;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.bkr-filter-btn:hover {
+  border-color: #99f6e4;
+  color: #0f766e;
+  background: #f0fdfa;
+}
+
+.bkr-filter-btn.active {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #fff;
+}
+
+.bkr-alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.bkr-alert-error {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.bkr-alert-success {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+
+.bkr-loading,
+.bkr-empty {
+  text-align: center;
+  padding: 40px 20px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  color: #64748b;
+  font-weight: 600;
+  margin: 0;
+}
+
+.bkr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bkr-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.bkr-card--pending {
+  border-left: 4px solid #ca8a04;
+}
+
+.bkr-card--approved {
+  border-left: 4px solid #16a34a;
+}
+
+.bkr-card--rejected {
+  border-left: 4px solid #dc2626;
+}
+
+.bkr-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.bkr-card-head h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.bkr-card-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.bkr-status {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.bkr-status--pending {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.bkr-status--approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.bkr-status--rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.bkr-card-body {
+  padding: 16px 20px;
+}
+
+.bkr-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.bkr-compare-col {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.bkr-compare-col--new {
+  background: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+.bkr-compare-col h4 {
+  margin: 0 0 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.bkr-field {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.bkr-field:last-child {
+  margin-bottom: 0;
+}
+
+.bkr-field-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 2px;
+}
+
+.bkr-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: #475569;
+  background: #f1f5f9;
+  line-height: 1.45;
+}
+
+.bkr-note--reject {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.bkr-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid #f1f5f9;
+  background: #fafafa;
+}
+
+.bkr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.bkr-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bkr-btn-approve {
+  background: #0d9488;
+  color: #fff;
+}
+
+.bkr-btn-approve:hover:not(:disabled) {
+  background: #0f766e;
+}
+
+.bkr-btn-reject {
+  background: #fff;
+  color: #dc2626;
+  border: 1.5px solid #fecaca;
+}
+
+.bkr-btn-reject:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: #f87171;
+}
+
+.bkr-btn-muted {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.bkr-btn-muted:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.bkr-reject-box {
+  padding: 16px 20px;
+  border-top: 1px solid #fecaca;
+  background: #fffbeb;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bkr-reject-box label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #374151;
+}
+
+.bkr-reject-box textarea {
+  padding: 10px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: #0f172a;
+  resize: vertical;
+  min-height: 72px;
+}
+
+.bkr-reject-box textarea:focus {
+  outline: none;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.bkr-reject-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bkr-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bkr-month-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: #64748b;
+  font-size: 0.8125rem;
+}
+
+.bkr-month-select {
+  border: none;
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #0f172a;
+  cursor: pointer;
+  outline: none;
+  padding: 2px 0;
+}
+
+@media (max-width: 640px) {
+  .bkr-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .bkr-header {
+    padding: 18px 16px;
+  }
+
+  .bkr-card-head,
+  .bkr-card-body,
+  .bkr-card-actions {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

@@ -1,0 +1,48 @@
+.system-role-select label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.system-role-select-wrap {
+  position: relative;
+}
+
+.system-role-select-wrap select {
+  width: 100%;
+  padding: 12px 40px 12px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  font-weight: 500;
+  color: #1e293b;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236366f1' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;
+  background-size: 12px;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.system-role-select-wrap select:hover:not(:disabled) {
+  border-color: #c7d2fe;
+}
+
+.system-role-select-wrap select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.system-role-select-wrap--error select {
+  border-color: #ef4444;
+}
+
+.system-role-select-hint {
+  display: block;
+  margin-top: 6px;
+}

@@ -1,0 +1,53 @@
+.position-select label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.position-select-wrap {
+  width: 100%;
+}
+
+.position-select-wrap select,
+.position-select-wrap input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+.position-select-wrap--error select,
+.position-select-wrap--error input {
+  border-color: #dc2626;
+}
+
+.position-select-other {
+  margin-top: 0.75rem;
+}
+
+.position-select-other label {
+  font-size: 0.875rem;
+  margin-bottom: 0.35rem;
+}
+
+.position-select--pav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.position-select--pav > label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 0.25rem;
+}
+
+.position-select--pav .position-select-other label {
+  margin-top: 0.5rem;
+}

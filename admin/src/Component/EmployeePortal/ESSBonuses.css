@@ -1,0 +1,270 @@
+/* ============================================================
+   ESSBonuses — employee self-service bonuses view
+   ============================================================ */
+
+.essb-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1a202c;
+}
+
+/* ── Page header ── */
+.essb-page-header {
+  margin-bottom: 28px;
+}
+
+.essb-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1a202c;
+  margin: 0 0 4px;
+}
+
+.essb-subtitle {
+  font-size: 0.9rem;
+  color: #718096;
+  margin: 0;
+}
+
+/* ── Loading ── */
+.essb-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 0;
+  justify-content: center;
+  color: #718096;
+  font-size: 0.95rem;
+}
+
+.essb-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: essb-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes essb-spin { to { transform: rotate(360deg); } }
+
+/* ── Error ── */
+.essb-error {
+  padding: 16px 20px;
+  background: #fff5f5;
+  border: 1px solid #fed7d7;
+  border-radius: 10px;
+  color: #c53030;
+  font-size: 0.95rem;
+}
+
+/* ── Summary row ── */
+.essb-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.essb-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #667eea;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  flex: 1;
+  min-width: 180px;
+  transition: box-shadow 0.2s;
+}
+
+.essb-summary-card:hover {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.09);
+}
+
+.essb-summary-card--total { border-top-color: #667eea; }
+.essb-summary-card--count { border-top-color: #10b981; }
+
+.essb-summary-icon {
+  font-size: 1.5rem;
+  color: #667eea;
+  flex-shrink: 0;
+}
+
+.essb-summary-card--count .essb-summary-icon { color: #10b981; }
+
+.essb-summary-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.essb-summary-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.essb-summary-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1a202c;
+  white-space: nowrap;
+}
+
+/* ── Empty state ── */
+.essb-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  text-align: center;
+  color: #a0aec0;
+}
+
+.essb-empty-icon { font-size: 3rem; }
+
+.essb-empty p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ── Table ── */
+.essb-table-wrapper {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  overflow-x: auto;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.essb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 520px;
+}
+
+.essb-table thead tr {
+  background: #f7fafc;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.essb-table th {
+  padding: 13px 18px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4a5568;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.essb-row {
+  border-bottom: 1px solid #edf2f7;
+  transition: background 0.15s;
+}
+
+.essb-row:last-child { border-bottom: none; }
+.essb-row:hover td  { background: #f7fafc; }
+
+.essb-table td {
+  padding: 14px 18px;
+  color: #2d3748;
+  vertical-align: middle;
+}
+
+/* Type badge */
+.essb-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Amount */
+.essb-amount {
+  font-weight: 700;
+  color: #276749;
+  white-space: nowrap;
+}
+
+/* Date */
+.essb-date {
+  white-space: nowrap;
+  color: #4a5568;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.essb-date-icon {
+  color: #a0aec0;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* Description */
+.essb-desc {
+  max-width: 240px;
+  color: #4a5568;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.essb-desc-icon {
+  color: #a0aec0;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* Awarded by */
+.essb-by {
+  color: #718096;
+  font-size: 0.85rem;
+}
+
+.essb-na { color: #cbd5e0; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .essb-summary-row {
+    flex-direction: column;
+  }
+
+  .essb-summary-card {
+    min-width: unset;
+  }
+}
+
+@media (max-width: 480px) {
+  .essb-summary-value {
+    font-size: 1.05rem;
+  }
+}
+
+/* ── Print ── */
+@media print {
+  .essb-table-wrapper {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
